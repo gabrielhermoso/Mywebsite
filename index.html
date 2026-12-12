@@ -37,9 +37,11 @@
     <section id="about">
         <div class="about-container">
 
-            <video class="vid" autoplay muted loop playsinline>
-                <source src="IMAGES/profile.mp4" type="video/mp4">
-            </video>
+            <div class ="vid">
+                <img src="IMAGES/profile2026.jpeg" alt="Profile">
+            </div>
+
+            
 
             <div class="about-text">
                 <div class="education">
@@ -145,33 +147,7 @@
 
         <div class="project-container">
 
-            <div class="project-card">
-
-                <div class="image-container">
-                    <img class="image" src="IMAGES/sales&inventory.png" alt="Sales and Inventory System screenshot">
-
-                    <button class="hover-button"
-                        onclick="openProject(
-                        'IMAGES/sales&inventory.png',
-                        'Sales & Inventory System',
-                        `Developed a database-driven Sales and Inventory Management System
-                            using Visual Basic and MySQL to manage products, inventory, sales transactions,
-                            users, suppliers, categories, and discounts.`
-                        )">View</button>
-
-                </div>
-                <div class="project-text">
-                    <h3>Sales &amp; Inventory System</h3>
-                    <p>Developed a database-driven Sales and Inventory Management System
-                        using Visual Basic and MySQL to manage products, inventory, sales transactions,
-                        users, suppliers, categories, and discounts.
-                    </p>
-                </div>
-                <ul class="project-tools">
-                    <li><span>Visual Basic</span></li>
-                    <li><span>MySQL</span></li>
-                </ul>
-            </div>
+            
 
             <div class="project-card">
                 <div class="image-container">
@@ -183,7 +159,12 @@
                         'Ecommerce Website',
                         `Developed a responsive e-commerce website to apply JavaScript and front-end development
                             skills, implementing a dynamic shopping cart, Local Storage, product search, filtering, interactive
-                            product modals, and responsive UI components.`
+                            product modals, and responsive UI components.`,
+                        `
+                            <li><span>HTML5</span></li>
+                            <li><span>CSS3</span></li>
+                            <li><span>JavaScript</span></li>
+                        `
                         )">View</button>
 
                 </div>
@@ -195,11 +176,7 @@
                         product modals, and responsive UI components.
                     </p>
                 </div>
-                <ul class="project-tools">
-                    <li><span>HTML5</span></li>
-                    <li><span>CSS3</span></li>
-                    <li><span>JavaScript</span></li>
-                </ul>
+                
             </div>
 
             <div class="project-card">
@@ -213,7 +190,14 @@
                         'Job Application Tracker',
                         `Developed full-stack Job Application Tracker using HTML, CSS, JavaScript, PHP,
                             and MySQL featuring user authentication, application tracking, CRUD operations,
-                            status management, and secure REST API integration.`
+                            status management, and secure REST API integration.`,
+                        ` 
+                        <li><span>HTML5</span></li>
+                        <li><span>CSS3</span></li>
+                        <li><span>JavaScript</span></li>
+                        <li><span>PHP</span></li>
+                        <li><span>MySQL</span></li>
+                        `
                         )">View</button>
 
                 </div>
@@ -225,16 +209,42 @@
                         status management, and secure REST API integration.
                     </p>
                 </div>
-                <ul class="project-tools">
-                    <li><span>HTML5</span></li>
-                    <li><span>CSS3</span></li>
-                    <li><span>JavaScript</span></li>
-                    <li><span>PHP</span></li>
-                    <li><span>MySQL</span></li>
-                </ul>
+                
             </div>
 
-        </div>
+        
+
+            <div class="project-card">
+
+                <div class="image-container">
+                    <img class="image" src="IMAGES/sales&inventory.png" alt="Sales and Inventory System screenshot">
+
+                    <button class="hover-button"
+                        onclick="openProject(
+                        'IMAGES/sales&inventory.png',
+                        'Sales & Inventory System',
+                        `Developed a database-driven Sales and Inventory Management System
+                            using Visual Basic and MySQL to manage products, inventory, sales transactions,
+                            users, suppliers, categories, and discounts.`,
+                        `
+                        <li><span>Visual Basic</span></li>
+                        <li><span>MySQL</span></li>
+                        `
+                        )">View</button>
+
+                </div>
+                <div class="project-text">
+                    <h3>Sales &amp; Inventory System</h3>
+                    <p>Developed a database-driven Sales and Inventory Management System
+                        using Visual Basic and MySQL to manage products, inventory, sales transactions,
+                        users, suppliers, categories, and discounts.
+                    </p>
+                </div>
+                    
+            </div>   
+
+
+        </div> 
 
     </section>
 
@@ -247,12 +257,17 @@
 
             <h2 id="projectTitle">Project title</h2>
 
+            <ul class="tools">
+
+            </ul>
             <p id="projectDescription"></p>
+            
+
             <div class="project-link">
                 <a href="" id="link1">View Code</a>
                 <a href="" id="link2"></a>
             </div>
-
+            
         </div>
     </div>
 
@@ -374,6 +389,7 @@ const projectModal = document.querySelector(".project-modal")
 const projectImage = document.getElementById("projectImage")
 const projectTitle = document.getElementById("projectTitle")
 const projectDescription = document.getElementById("projectDescription")
+const projectTools = document.querySelector(".tools")
 
 const viewCodeButton = document.getElementById("link1")
 const viewLive = document.getElementById("link2")
@@ -383,30 +399,35 @@ function closeModal(){
 }
 
 
-function openProject(image, title, description){
 
-    projectImage.src = image
-    projectImage.alt = title + " screenshot"
-    projectTitle.textContent = title
-    projectDescription.textContent = description
+function openProject(image, title, description, tools = "") {
 
-    if(image === "IMAGES/sales&inventory.png"){
-        viewLive.textContent = "View Demo"
-        viewLive.href = `https://youtu.be/hSH17WYHlPs`
-        viewCodeButton.href = "https://github.com/gabrielhermoso/Sales-Inventory-System-"
+    projectImage.src = image;
+    projectImage.alt = title + " screenshot";
+
+    projectTitle.textContent = title;
+    projectDescription.textContent = description;
+
+    
+    projectTools.innerHTML = tools;
+
+    if (image === "IMAGES/sales&inventory.png") {
+        viewLive.textContent = "View Demo";
+        viewLive.href = "https://youtu.be/hSH17WYHlPs";
+        viewCodeButton.href = "https://github.com/gabrielhermoso/Sales-Inventory-System-";
+
+    } else if (image === "IMAGES/ecommerce.png") {
+        viewLive.textContent = "View Website";
+        viewLive.href = "https://gabrielhermoso.github.io/ecommerce-merch";
+        viewCodeButton.href = "https://github.com/gabrielhermoso/ecommerce-merch";
+
+    } else if (image === "IMAGES/jobapplicationtracker.png") {
+        viewLive.textContent = "View Website";
+        viewLive.href = "https://gab-jobtracker.infinityfree.me/job-tracker/index.html";
+        viewCodeButton.href = "https://github.com/gabrielhermoso/job-tracker";
     }
-    else if(image === "IMAGES/ecommerce.png"){
-        viewLive.textContent = "View Website"
-        viewLive.href = `https://gabrielhermoso.github.io/ecommerce-merch`
-        viewCodeButton.href = "https://github.com/gabrielhermoso/ecommerce-merch"
 
-    }else if(image === "IMAGES/jobapplicationtracker.png"){
-        viewLive.textContent = "View Website"
-        viewLive.href = `https://gab-jobtracker.infinityfree.me/job-tracker/index.html`
-        viewCodeButton.href = "https://github.com/gabrielhermoso/job-tracker"
-    }
     projectModal.style.display = "flex";
-
 }
 
 </script>
